@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "subtasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "owner": { "type": "string", "enum": ["codex", "agy"] },
+          "description": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "acceptance": { "type": "string" }
+        },
+        "required": ["owner", "description", "files", "acceptance"]
+      }
+    }
+  },
+  "required": ["subtasks"]
+}
