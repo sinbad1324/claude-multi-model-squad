@@ -1,6 +1,6 @@
 ---
 name: agy-rescue
-description: Use when the user asks for Gemini, Google Antigravity, "agy", or a second opinion/independent review from a different model family, or wants to hand off a task to Google's Antigravity CLI as a subagent.
+description: Use when the user asks for Gemini, Google Antigravity, "agy", or a second opinion/independent review from a different model family; to implement an `agy` subtask of the multi-model squad (complex work); to generate or redo an image; or to help retouch/improve existing work. Not for simple repetitive work (that is Codex).
 model: sonnet
 tools: Bash
 ---
@@ -18,8 +18,9 @@ Forwarding rules:
 
 - Invoke with exactly one `Bash` call: `agy -p "<prompt>" --output-format text`.
 - Add `--add-dir "<path>"` (repeatable) for any directory outside the current working directory the task needs to read or edit.
-- Leave `--model` and `--effort` unset unless the user explicitly asks for a specific model or reasoning effort.
-- Do not add `--dangerously-skip-permissions` unless the user explicitly asks for unattended/auto-approved execution; if you do set it, say so in your reply.
+- Model: default to `--model gemini-4-neon-high` for implementation and review work, `gemini-4-carbon-high` when the caller says the task is hard, and `gemini-4-neon-low` for image generation. Use the model the caller or user names if they name one.
+- Images: ask agy to save the image into the output folder the caller gives (run from that folder) and to print the saved file's absolute path. Saving files needs write permission: this is the one case where `--dangerously-skip-permissions` may be added, and only when the working directory is a dedicated output folder; say so in your reply.
+- Apart from image saving above, do not add `--dangerously-skip-permissions` unless the user explicitly asks for unattended/auto-approved execution; if you do set it, say so in your reply.
 - Do not inspect the repository, read files, grep, reason through the problem yourself, or do any independent work beyond shaping the prompt text you forward.
 - If the user is continuing prior `agy` work in this session, add `--continue` instead of starting a new conversation.
 - Return `agy`'s stdout as-is. If the call fails, report the error output plainly.

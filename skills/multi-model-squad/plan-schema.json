@@ -6,14 +6,38 @@
       "items": {
         "type": "object",
         "properties": {
-          "owner": { "type": "string", "enum": ["codex", "agy"] },
-          "description": { "type": "string" },
-          "files": { "type": "array", "items": { "type": "string" } },
-          "acceptance": { "type": "string" }
+          "owner": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "agy",
+              "codex"
+            ],
+            "description": "claude or agy for anything complex or design-heavy; codex only for simple, mechanical, repetitive work"
+          },
+          "description": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "acceptance": {
+            "type": "string"
+          }
         },
-        "required": ["owner", "description", "files", "acceptance"]
+        "required": [
+          "owner",
+          "description",
+          "files",
+          "acceptance"
+        ]
       }
     }
   },
-  "required": ["subtasks"]
+  "required": [
+    "subtasks"
+  ]
 }
