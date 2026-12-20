@@ -102,6 +102,10 @@ Si le navigateur ne s'ouvre pas automatiquement (poste distant, pas d'accès gra
 codex login --device-auth
 ```
 
+**Codex : `The '<modèle>' model is not supported when using Codex with a ChatGPT account.`**
+
+Tous les modèles sont refusés quand le CLI est trop ancien (observé avec 0.142.4 ; 0.179.0 fonctionne). Mettez-le à jour (`npm install -g @openai/codex@latest`). Si une autre installation de Codex (installeur autonome dans `AppData\Local\Programs\OpenAI\Codex\bin`) passe avant dans le `PATH`, le plugin Claude Code appellera l'ancienne : vérifiez avec `codex --version` et mettez le dossier npm (`%APPDATA%\npm`) en premier dans le `PATH` utilisateur.
+
 **Gemini : `agy` ne répond rien en mode planification (`--mode plan`)**
 
 Observé avec le modèle `gemini-4-carbon-high` : `--mode plan` peut bloquer jusqu'au timeout au lieu de renvoyer un plan. Le skill `multi-model-squad` n'utilise pas `--mode plan` pour cette raison : il demande le plan en mode normal, avec la consigne explicite de ne rien écrire ni exécuter.

@@ -1,20 +1,29 @@
 # Claude Multi-Model Squad
 
-Un skill pour Claude Code qui fait travailler Claude, Codex (ChatGPT) et Gemini (Google Antigravity) ensemble sur une tâche complexe, chacun sur ses propres fichiers, au lieu que Claude fasse tout seul et demande juste un deuxième avis aux autres.
+Un skill pour Claude Code qui donne à chaque modèle le travail où il est le meilleur : Claude, Gemini (Google Antigravity) et Codex (ChatGPT) travaillent ensemble, au lieu que Claude fasse tout seul.
 
-## Comment ça marche
+## Qui fait quoi
 
-Sur une tâche complexe (plusieurs fichiers, refactor, bug qui demande un vrai diagnostic), Claude suit ce circuit :
+| Tâche | Qui |
+|---|---|
+| **Tâche complexe** (plusieurs fichiers, refactor, bug à diagnostiquer) | **Claude + Gemini Neon/Carbon** : Carbon fait le plan et la revue, Claude et Neon codent en parallèle |
+| **Tâche simple et répétitive** (renommages, code répétitif, modifications en masse, conversions) | **Codex** (version gratuite de ChatGPT, donc réservé au travail simple) |
+| **Génération d'images** | **Gemini** |
+| **Modèles 3D** | **L'IA 3D locale** (par exemple Hunyuan3D 2.1 sur la carte graphique) ; si on part d'une description, Gemini crée d'abord l'image de référence |
+| **Retouche / amélioration** d'une image, d'un modèle 3D ou d'un travail existant | **Claude + Gemini** |
+| Question triviale, modification d'une ligne | **Claude seul** |
 
-1. **Plan** : Gemini, sur le modèle `gemini-4-carbon-high`, découpe la tâche en sous-tâches sur des fichiers disjoints, chacune avec un propriétaire (Codex ou Gemini) et un critère d'acceptation.
-2. **Implémentation en parallèle** : Codex et Gemini implémentent chacun leur sous-tâche en même temps, sur des fichiers différents.
-3. **Revue** : Gemini relit le résultat combiné et donne un verdict.
+## Le circuit pour une tâche complexe
+
+1. **Plan** : Gemini, sur le modèle `gemini-4-carbon-high`, découpe la tâche en sous-tâches sur des fichiers disjoints, chacune avec un propriétaire (Claude, Gemini ou Codex) et un critère d'acceptation. Codex ne reçoit que les sous-tâches simples et mécaniques.
+2. **Implémentation en parallèle** : Claude, Gemini Neon et éventuellement Codex implémentent chacun leur sous-tâche en même temps, sur des fichiers différents.
+3. **Revue** : Gemini Carbon relit le résultat combiné et donne un verdict.
 4. **Vérification** : Claude fait tourner les tests lui-même, pas de confiance aveugle dans "ça a l'air bon".
 5. **Repli** : si Codex ou Gemini est indisponible (auth, quota, timeout), Claude le dit et prend la sous-tâche à sa charge plutôt que de la laisser tomber.
 
 C'est documenté en détail dans [`skills/multi-model-squad/SKILL.md`](skills/multi-model-squad/SKILL.md).
 
-Pourquoi Gemini et pas Claude pour le plan et la revue : le but, c'est que deux modèles différents se corrigent l'un l'autre, pas que Claude valide son propre travail. Claude reste quand même le process hôte : c'est lui qui appelle les sous-agents et qui parle à l'utilisateur.
+Pourquoi Gemini pour le plan et la revue : le but, c'est que deux modèles différents se corrigent l'un l'autre, pas que Claude valide son propre travail. Claude reste le process hôte : c'est lui qui appelle les sous-agents et qui parle à l'utilisateur.
 
 ## Contenu du dépôt
 
@@ -45,7 +54,7 @@ Une fois l'installation faite (voir `INSTALL.md`), le skill se déclenche tout s
 /multi-model-squad ajoute la pagination à l'API de recherche et les tests qui vont avec
 ```
 
-Pour une tâche simple, les agents `agy-rescue` et `codex-rescue` restent utilisables seuls, sans passer par le squad complet.
+Hors tâches complexes, le skill sert d'aiguillage : `codex-rescue` pour le travail simple et répétitif, `agy-rescue` pour les images, les deuxièmes avis et la retouche.
 
 ## État du projet
 
